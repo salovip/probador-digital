@@ -5,172 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fashion AD — Live Demo Launcher</title>
     <style>
-        :root {
-            --bg: #121212;
-            --surface: #1e1e1e;
-            --primary: #3b82f6;
-            --success: #10b981;
-            --error: #ef4444;
-            --text: #ffffff;
-            --text-dim: #a3a3a3;
-        }
-
+        :root { --bg: #121212; --surface: #1e1e1e; --primary: #3b82f6; --success: #10b981; --error: #ef4444; --text: #ffffff; --text-dim: #a3a3a3; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            padding: 20px;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
+        body { background-color: var(--bg); color: var(--text); font-family: sans-serif; padding: 20px; max-width: 500px; margin: 0 auto; }
         h1 { font-size: 1.5rem; margin-bottom: 5px; text-align: center; color: var(--primary); }
         .subtitle { font-size: 0.85rem; color: var(--text-dim); text-align: center; margin-bottom: 20px; }
-
-        .card {
-            background: var(--surface);
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-
+        .card { background: var(--surface); padding: 20px; border-radius: 12px; margin-bottom: 15px; }
         label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 0.9rem; }
-        
-        /* Selector de Género */
         .gender-selector { display: flex; gap: 10px; margin-bottom: 20px; }
-        .gender-btn {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid #333;
-            background: #252525;
-            color: var(--text);
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.2s;
-        }
-        .gender-btn.active {
-            border-color: var(--primary);
-            background: rgba(59, 130, 246, 0.2);
-        }
-
-        /* Input de Cámara */
-        .file-label {
-            display: block;
-            text-align: center;
-            background: #252525;
-            border: 2px dashed #444;
-            padding: 30px 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 500;
-            margin-bottom: 20px;
-        }
-        .file-label:active { background: #333; }
+        .gender-btn { flex: 1; padding: 12px; border: 2px solid #333; background: #252525; color: var(--text); border-radius: 8px; font-weight: bold; }
+        .gender-btn.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.2); }
+        .file-label { display: block; text-align: center; background: #252525; border: 2px dashed #444; padding: 30px 10px; border-radius: 8px; margin-bottom: 20px; }
         #garment-input { display: none; }
-
-        /* Botón de Fuego */
-        .btn-main {
-            width: 100%;
-            padding: 15px;
-            background: var(--primary);
-            border: none;
-            color: white;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .btn-main:disabled { background: #444; color: #888; cursor: not-allowed; }
-
-        /* Monitoreo de Pasos */
-        .step-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid #2a2a2a;
-        }
-        .step-row:last-child { border-bottom: none; }
-        .step-name { font-size: 0.95rem; }
-        .step-status { font-weight: bold; }
-
-        /* Output de Video */
+        .btn-main { width: 100%; padding: 15px; background: var(--primary); border: none; color: white; font-size: 1.1rem; font-weight: bold; border-radius: 8px; }
+        .step-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #2a2a2a; }
         video { width: 100%; border-radius: 8px; margin-top: 10px; background: #000; }
-        .btn-reset {
-            width: 100%;
-            padding: 10px;
-            background: #333;
-            border: none;
-            color: var(--text);
-            margin-top: 15px;
-            border-radius: 6px;
-            font-weight: bold;
-        }
-
+        .btn-reset { width: 100%; padding: 10px; background: #333; border: none; color: var(--text); margin-top: 15px; border-radius: 6px; font-weight: bold; }
         .hidden { display: none !important; }
         .status-queued { color: var(--text-dim); }
-        .status-active { color: var(--primary); animation: pulse 1.5s infinite; }
+        .status-active { color: var(--primary); }
         .status-done { color: var(--success); }
-        .status-failed { color: var(--error); }
-
-        @keyframes pulse {
-            0% { opacity: 0.6; }
-            50% { opacity: 1; }
-            100% { opacity: 0.6; }
-        }
     </style>
 </head>
 <body>
-
     <h1>Fashion AD Pipeline</h1>
     <p class="subtitle">Herramienta de Demos en Vivo</p>
 
     <div id="form-container" class="card">
         <label>1. Selecciona el Género del Modelo</label>
         <div class="gender-selector">
-            <button type="button" class="gender-btn active" id="btn-female" onclick="setGender('female')">👩 Mujer (Modelo 2)</button>
-            <button type="button" class="gender-btn" id="btn-male" onclick="setGender('male')">👨 Hombre (Modelo 1)</button>
+            <button type="button" class="gender-btn active" id="btn-female" onclick="setGender('female')">👩 Mujer</button>
+            <button type="button" class="gender-btn" id="btn-male" onclick="setGender('male')">👨 Hombre</button>
         </div>
-
         <label>2. Tomar foto de la prenda</label>
-        <label for="garment-input" class="file-label" id="file-label-text">
-            📸 Abrir Cámara / Subir Foto
-        </label>
+        <label for="garment-input" class="file-label" id="file-label-text">📸 Abrir Cámara</label>
         <input type="file" id="garment-input" accept="image/*" capture="environment" onchange="handleFile(this)">
-
         <button id="btn-submit" class="btn-main" onclick="launchPipeline()" disabled>🚀 Generar Video Demo</button>
+
+        <!-- CAJA DE RESCATE PARA RECUPERAR EL VIDEO ACTUAL -->
+        <hr style="border: 0; border-top: 1px solid #2d2d2d; margin: 25px 0 15px 0;">
+        <label style="font-size: 0.8rem; color: var(--text-dim);">🛠️ Recuperar video por ID:</label>
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="input-recover-id" placeholder="Pegar el orch-id aquí..." style="flex: 1; padding: 10px; background: #252525; border: 1px solid #444; color: white; border-radius: 6px;">
+            <button onclick="recoverTaskManual()" style="padding: 10px 15px; background: #333; color: white; border: none; border-radius: 6px; font-weight: bold;">Vincular</button>
+        </div>
     </div>
 
     <div id="status-container" class="card hidden">
-        <h3 style="margin-bottom: 15px; text-align: center;">Procesando Pedido</h3>
-        <p style="font-size: 0.8rem; text-align:center; color: var(--text-dim); margin-bottom: 15px;" id="txt-task-id"></p>
-        
-        <div class="step-row">
-            <span class="step-name">🔲 Quitar Fondo + Escalado (CPU)</span>
-            <span id="step-remove_bg" class="step-status status-queued">⏸️ Esperando</span>
-        </div>
-        <div class="step-row">
-            <span class="step-name">👗 Probador Virtual CatVTON (H100)</span>
-            <span id="step-catvton" class="step-status status-queued">⏸️ Esperando</span>
-        </div>
-        <div class="step-row">
-            <span class="step-name">🔪 Enfoque de Textura PIL</span>
-            <span id="step-sharpen" class="step-status status-queued">⏸️ Esperando</span>
-        </div>
-        <div class="step-row">
-            <span class="step-name">🎬 Generación de Video LTX 2.3 (H100)</span>
-            <span id="step-ltx" class="step-status status-queued">⏸️ Esperando</span>
-        </div>
-
-        <p id="timer" style="text-align: center; margin-top: 15px; font-weight: bold; color: var(--primary);">Tiempo transcurrido: 0s</p>
-        
-        <p style="font-size: 0.75rem; color: var(--text-dim); text-align: center; margin-top: 10px;">
-            ⚠️ Puedes cerrar esta pestaña o bloquear el cel. El proceso sigue corriendo en Modal.
-        </p>
+        <h3 style="margin-bottom: 15px; text-align: center;">Procesando...</h3>
+        <div class="step-row"><span>🎬 Generando Video</span><span id="step-ltx" class="status-active">🔄 Procesando</span></div>
     </div>
 
     <div id="result-container" class="card hidden">
@@ -181,210 +64,40 @@
 
     <script>
         const ORCHESTRATOR_URL = "https://salomoncarcasi--fashion-ad-orchestrator-v4-fastapi-app.modal.run";
-        const MAX_WIDTH = 1600; // Límite de optimización de imagen
+        let selectedGender = "female"; let processedBase64 = null; let pollIntervalId = null;
+
+        function setGender(g) { selectedGender = g; document.getElementById('btn-female').classList.toggle('active', g==='female'); document.getElementById('btn-male').classList.toggle('active', g==='male'); }
+        function handleFile(input) { const file = input.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = function(e) { processedBase64 = e.target.result.split(',')[1]; document.getElementById('file-label-text').innerText = "✅ Prenda Cargada"; document.getElementById('btn-submit').disabled = false; }; reader.readAsDataURL(file); }
+        async function launchPipeline() { if (!processedBase64) return; document.getElementById('btn-submit').disabled = true; try { const r = await fetch(`${ORCHESTRATOR_URL}/run`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({"garment_image_b64": processedBase64, "model_gender": selectedGender}) }); const d = await r.json(); if (data.task_id) startMonitoring(d.task_id); } catch (e) { alert("Error"); } }
         
-        let selectedGender = "female";
-        let processedBase64 = null;
-        let pollIntervalId = null;
-        let timerIntervalId = null;
-        let startTime = null;
-
-        // Cambiar género visualmente
-        function setGender(gender) {
-            selectedGender = gender;
-            document.getElementById('btn-female').classList.toggle('active', gender === 'female');
-            document.getElementById('btn-male').classList.toggle('active', gender === 'male');
-        }
-
-        // Leer y redimensionar la imagen usando Canvas de JS en el cel
-        function handleFile(input) {
-            const file = input.files[0];
-            if (!file) return;
-
-            document.getElementById('file-label-text').innerText = "🔄 Optimizando imagen...";
-            document.getElementById('btn-submit').disabled = true;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    // Calcular nuevas dimensiones manteniendo aspecto
-                    let width = img.width;
-                    let height = img.height;
-
-                    if (width > MAX_WIDTH) {
-                        height = Math.round((height * MAX_WIDTH) / width);
-                        width = MAX_WIDTH;
-                    }
-
-                    const canvas = document.createElement('canvas');
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-
-                    // Extraer los bytes puros en base64 (removiendo el header data:image/jpeg;base64,)
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.85); // 85% calidad es perfecto
-                    processedBase64 = dataUrl.split(',')[1];
-
-                    document.getElementById('file-label-text').innerText = `✅ Prenda Cargada (~${Math.round(processedBase64.length * 0.75 / 1024)} KB)`;
-                    document.getElementById('btn-submit').disabled = false;
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // Lanzar la tarea al Orquestador
-        async function launchPipeline() {
-            if (!processedBase64) return;
-
-            document.getElementById('btn-submit').disabled = true;
-            document.getElementById('btn-submit').innerText = "📡 Enviando a Modal...";
-
-            const payload = {
-                "garment_image_b64": processedBase64,
-                "model_gender": selectedGender
-            };
-
-            try {
-                const response = await fetch(`${ORCHESTRATOR_URL}/run`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) throw new Error("Error en respuesta de servidor");
-                
-                const data = await response.json();
-                if (data.task_id) {
-                    // Guardar en LocalStorage para persistencia ante cierres/bloqueos
-                    localStorage.setItem('fashion_ad_task_id', data.task_id);
-                    startMonitoring(data.task_id);
-                } else {
-                    alert("No se recibió Task ID del servidor.");
-                    resetApp();
-                }
-            } catch (error) {
-                console.error(error);
-                alert("Error al conectar con el orquestador: " + error.message);
-                document.getElementById('btn-submit').disabled = false;
-                document.getElementById('btn-submit').innerText = "🚀 Generar Video Demo";
-            }
-        }
-
-        // Iniciar interfaz de monitoreo y bucles de tiempo/polling
         function startMonitoring(taskId) {
             document.getElementById('form-container').classList.add('hidden');
             document.getElementById('status-container').classList.remove('hidden');
-            document.getElementById('txt-task-id').innerText = `ID: ${taskId}`;
-            
-            startTime = Date.now();
-            
-            // Reloj en tiempo real para saber cuánto va demorando en la tienda
-            timerIntervalId = setInterval(() => {
-                const elapsed = Math.floor((Date.now() - startTime) / 1000);
-                document.getElementById('timer').innerText = `Tiempo transcurrido: ${elapsed}s`;
-            }, 1000);
-
-            // Bucle de Polling cada 5 segundos
+            clearInterval(pollIntervalId);
+            pollIntervalId = setInterval(() => checkStatus(taskId), 3000);
             checkStatus(taskId);
-            pollIntervalId = setInterval(() => checkStatus(taskId), 5000);
         }
 
-        // Consultar el estado del task actual
         async function checkStatus(taskId) {
             try {
-                const response = await fetch(`${ORCHESTRATOR_URL}/status/${taskId}`);
-                if (!response.ok) return; // Ignorar parpadeos de red móviles
-                
-                const data = await response.json();
-                
-                if (data.steps) {
-                    updateStepUI('remove_bg', data.steps.remove_bg);
-                    updateStepUI('catvton', data.steps.catvton);
-                    updateStepUI('sharpen', data.steps.sharpen);
-                    updateStepUI('ltx', data.steps.ltx);
-                }
-
-                if (data.status === "completed" && data.video_b64) {
+                const r = await fetch(`${ORCHESTRATOR_URL}/status/${taskId}`);
+                const d = await r.json();
+                if (d.status === "completed" && d.video_b64) {
                     clearInterval(pollIntervalId);
-                    clearInterval(timerIntervalId);
-                    
-                    // Cargar video renderizado directo en el reproductor del cel
-                    const videoEl = document.getElementById('output-video');
-                    videoEl.src = `data:video/mp4;base64,${data.video_b64}`;
-                    
+                    document.getElementById('output-video').src = `data:video/mp4;base64,${d.video_b64}`;
                     document.getElementById('status-container').classList.add('hidden');
                     document.getElementById('result-container').classList.remove('hidden');
-                    
-                    // Limpiar almacenamiento ya que este terminó con éxito
-                    localStorage.removeItem('fashion_ad_task_id');
-                } else if (data.status === "failed") {
-                    clearInterval(pollIntervalId);
-                    clearInterval(timerIntervalId);
-                    alert("El pipeline falló en el backend: " + (data.error || "Error desconocido"));
-                    resetApp();
                 }
-
-            } catch (error) {
-                console.log("Error de red en polling, reintentando...", error);
-            }
+            } catch (e) {}
         }
 
-        // Actualizar los iconos y clases de CSS de cada microservicio
-        function updateStepUI(stepName, state) {
-            const el = document.getElementById(`step-${stepName}`);
-            if (!el) return;
-
-            if (state === "queued") {
-                el.innerText = "⏸️ Esperando";
-                el.className = "step-status status-queued";
-            } else if (state === "active") {
-                el.innerText = "🔄 Procesando";
-                el.className = "step-status status-active";
-            } else if (state === "done") {
-                el.innerText = "✅ Completado";
-                el.className = "step-status status-done";
-            } else if (state === "failed") {
-                el.innerText = "❌ Falló";
-                el.className = "step-status status-failed";
-            }
+        function recoverTaskManual() {
+            const id = document.getElementById('input-recover-id').value.trim();
+            if (!id) return alert("Ingresa el ID");
+            startMonitoring(id);
         }
 
-        // Limpiar estados y regresar al inicio
-        function resetApp() {
-            clearInterval(pollIntervalId);
-            clearInterval(timerIntervalId);
-            localStorage.removeItem('fashion_ad_task_id');
-            
-            processedBase64 = null;
-            document.getElementById('garment-input').value = "";
-            document.getElementById('file-label-text').innerText = "📸 Abrir Cámara / Subir Foto";
-            document.getElementById('btn-submit').disabled = true;
-            document.getElementById('btn-submit').innerText = "🚀 Generar Video Demo";
-            
-            document.getElementById('form-container').classList.remove('hidden');
-            document.getElementById('status-container').classList.add('hidden');
-            document.getElementById('result-container').classList.add('hidden');
-            
-            // Reestablecer textos de los pasos
-            const steps = ['remove_bg', 'catvton', 'sharpen', 'ltx'];
-            steps.forEach(s => updateStepUI(s, 'queued'));
-        }
-
-        // Al cargar la página: Verificar si se dejó un render pendiente antes de un bloqueo/cierre
-        window.onload = function() {
-            const savedTaskId = localStorage.getItem('fashion_ad_task_id');
-            if (savedTaskId) {
-                const recuperar = confirm("Detectamos un demo que sigue procesándose en segundo plano. ¿Quieres ver su progreso?");
-                if (recuperar) {
-                    startMonitoring(savedTaskId);
-                } else {
-                    localStorage.removeItem('fashion_ad_task_id');
-                }
-            }
-        }
+        function resetApp() { location.reload(); }
     </script>
 </body>
 </html>
